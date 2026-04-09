@@ -1,0 +1,20 @@
+[package]
+name = "rustos"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+bootloader = "0.9.23"
+spin = "0.9.8"
+volatile = "0.4.6"
+x86_64 = "0.14.10"
+
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+
+[package.metadata.bootimage]
+test-args = ["-device", "isa-debug-exit,iobase=0xf4,iosize=0x04"]
+test-timeout = 300
